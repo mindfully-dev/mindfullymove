@@ -84,9 +84,25 @@ $("saveM").onclick=async()=>{
 };
 }
 // filters and cards
+// small line drawings for each exercise (viewBox 0 0 80 80)
+const G='<path d="M10 74h60" stroke="var(--line)"/>';
+const HEAD=(x=40,y=16)=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--sun)"/>`;
+const LEGS='<path d="M40 50l-9 23M40 50l9 23"/>';
+const FIG={
+reach:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-reach"><path d="M40 29l-12-3-3-17M40 29l12-3 3-17"/></g>',
+shoulders:G+'<g class="m m-shrug">'+HEAD()+'<path d="M40 23v27M28 30h24M28 30l-4 18M52 30l4 18"/></g>'+LEGS+'<path d="M20 22q-4-8 4-10M60 22q4-8-4-10" stroke="var(--soft)" stroke-width="2"/>',
+walk:G+'<g class="m m-walk">'+HEAD(42)+'<path d="M42 23l-2 27M41 31l-10 12M41 31l11 9M40 50l-12 22M40 50l10 22"/></g>',
+neck:G+'<g class="m m-tilt">'+HEAD(44,17)+'</g><path d="M40 23v27M40 30l-10 18M40 30l10 18"/>'+LEGS,
+twist:'<path d="M24 52h30M28 52v22M50 52v22M54 52V30" stroke="var(--line)"/>'+HEAD(40,14)+'<path d="M40 21v30M40 51h14l2 22"/><g class="m m-twist"><path d="M40 30l-14 6M40 30l14 6"/></g>',
+shake:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-shake"><path d="M40 30l-16 10M40 30l16 10"/></g><path d="M17 46l-4 3M63 46l4 3M15 40l-5 0M65 40l5 0" stroke="var(--soft)" stroke-width="2"/>',
+box:'<rect x="12" y="12" width="56" height="56" rx="3" stroke="var(--line)"/><rect class="m m-box" x="12" y="12" width="56" height="56" rx="3" pathLength="4" stroke-dasharray="1 3"/>'+HEAD(40,28)+'<path d="M40 35v14M40 49l-6 12M40 49l6 12M40 40l-7 6M40 40l7 6"/>',
+fold:G+'<g class="m m-fold"><path d="M32 44q16-6 26 6M52 46l2 20"/>'+HEAD(62,58)+'</g><path d="M32 44l-4 29M32 44l5 29"/>',
+hands:'<g class="m m-hands"><path d="M22 60V40M22 40l-6-12M22 40l-2-14M22 40l3-14M22 40l7-11M22 40l9-3"/></g><g class="m m-hands2"><path d="M58 60V40M58 40l6-12M58 40l2-14M58 40l-3-14M58 40l-7-11M58 40l-9-3"/></g><circle cx="22" cy="44" r="7" fill="var(--sun)"/><circle cx="58" cy="44" r="7" fill="var(--sun)"/>'
+};
+const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
 if($("filters"))$("filters").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
 function match(x){if(filter==="all")return true;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
-function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
+function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
 if($("filters"))$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;[...$("filters").children].forEach(c=>c.setAttribute("aria-pressed",c===b));cards()};
 if($("grid"))$("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;location.href="move.html?ex="+encodeURIComponent(b.dataset.x)};
 
