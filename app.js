@@ -157,3 +157,14 @@ for(const a of document.querySelectorAll("nav ul a"))if(a.getAttribute("href")==
 
 
 }
+// ---------- gentle motion ----------
+{
+const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!calm&&"IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".sub,.ex,.entries li").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("reveal");io.observe(el)}});
+}
+const sk=document.getElementById("streak");
+if(sk&&!calm){const n=+sk.textContent||0;if(n>0){let i=0;sk.textContent="0";const t=setInterval(()=>{i++;sk.textContent=i;if(i>=n)clearInterval(t)},Math.max(40,600/n))}}
+document.querySelectorAll(".cal .d").forEach((d,i)=>d.style.setProperty("--i",i));
+}
