@@ -1,0 +1,159 @@
+{
+const EX=[
+{id:"reach",n:"Breathe and reach",m:2,where:["desk","standing"],d:"Lift your arms with each inhale and float them down as you exhale.",r:6,s:[["in",4,"Breathe in, raise your arms overhead"],["out",6,"Breathe out, float your arms down"],["hold",10,"Rest your hands. Notice your shoulders"]]},
+{id:"shoulders",n:"Shoulder release",m:1,where:["desk"],d:"Roll and drop the tension that builds up while you sit or study.",r:3,s:[["free",8,"Roll your shoulders slowly backward"],["in",4,"Breathe in, lift shoulders to your ears"],["out",6,"Sigh out and let them drop"]]},
+{id:"walk",n:"Five senses walk",m:5,where:["outside","standing"],d:"A slow walk that brings you back to the present, one sense at a time.",r:1,s:[["free",60,"Walk slowly. Find five things you can see"],["free",60,"Notice four things you can feel"],["free",60,"Listen for three sounds"],["free",60,"Find two things you can smell"],["free",60,"Notice one thing you are grateful for"]]},
+{id:"neck",n:"Soft neck stretch",m:1,where:["desk"],d:"Easy side tilts to loosen a stiff neck and slow your breathing.",r:2,s:[["out",8,"Tilt your right ear toward your shoulder"],["in",4,"Breathe in, return to centre"],["out",8,"Tilt your left ear toward your shoulder"],["in",4,"Breathe in, return to centre"]]},
+{id:"twist",n:"Seated twist",m:2,where:["desk"],d:"A gentle twist in your chair to wake up your spine.",r:4,s:[["in",4,"Sit tall and breathe in"],["out",8,"Breathe out, turn gently to the right"],["in",4,"Breathe in, come back to centre"],["out",8,"Breathe out, turn gently to the left"]]},
+{id:"shake",n:"Shake it out",m:1,where:["standing"],d:"Loosen up hands, arms and legs to release restless energy.",r:1,s:[["free",15,"Shake out your hands"],["free",15,"Let your arms join in"],["free",15,"Bounce softly through your knees"],["hold",15,"Stand still. Feel the buzz settle"]]},
+{id:"box",n:"Box breathing steps",m:3,where:["standing","outside"],d:"Take one step on each count to pair a steady breath with gentle walking.",r:5,s:[["in",4,"Step and breathe in for four"],["hold",4,"Step and hold for four"],["out",4,"Step and breathe out for four"],["hold",4,"Step and rest for four"]]},
+{id:"fold",n:"Fold and rise",m:2,where:["standing"],d:"Hang forward like a rag doll, then roll up slowly one bone at a time.",r:4,s:[["out",8,"Breathe out, soften your knees and fold forward"],["free",6,"Hang loose. Let your head be heavy"],["in",8,"Breathe in, roll up slowly"]]},
+{id:"hands",n:"Hand and wrist reset",m:1,where:["desk"],d:"Ease tired hands after typing or scrolling.",r:3,s:[["free",8,"Circle your wrists slowly"],["in",4,"Spread your fingers wide as you breathe in"],["out",6,"Make a soft fist as you breathe out"]]}
+];
+const FILTERS=[["all","All"],["desk","At my desk"],["standing","Standing"],["outside","Outside"],["1","1 minute"],["2","2 to 3 minutes"],["5","5 minutes"]];
+const MOODS=["Tense","Restless","Okay","Calm","Light"];
+const RATE=["Not really","A little","Somewhat","Quite a bit","A lot"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const where={desk:"Desk",standing:"Standing",outside:"Outside"};
+let cur=EX[0],seq=[],idx=0,left=0,running=false,timer=null,before=null,after=null,rating=null,saved=false,filter="all";
+const sun=$("sun");
+function scaleFor(k){return k==="in"?1:k==="out"?.62:null}
+function chips(el,list,sel){el.innerHTML=list.map((m,i)=>`<button type="button" class="chip" aria-pressed="${sel===i}" data-i="${i}">${m}</button>`).join("")}
+function build(){
+  seq=[];for(let r=0;r<cur.r;r++)cur.s.forEach(([k,d,c])=>seq.push({k,d,c}));
+  idx=0;left=seq[0].d;running=false;clearInterval(timer);
+  $("exname").textContent=cur.n;
+  $("exmeta").textContent=(cur.m===1?"1 minute":cur.m+" minutes")+" · "+cur.where.map(w=>where[w]).join(", ").toLowerCase()+(cur.r>1?" · "+cur.r+" rounds":"");
+  $("steps").innerHTML=cur.s.map(([k,d,c])=>`<li><b>${d}s</b><span>${esc(c)}</span></li>`).join("");
+  $("play").textContent="Begin";$("bigcue").textContent="Ready when you are";
+  sun.style.transitionDuration="1.2s";sun.style.transform="scale(.62)";
+  before=null;after=null;rating=null;saved=false;
+  $("moodbox").hidden=false;$("after").classList.remove("show");$("steps").hidden=false;$("savemsg").textContent="";
+  chips($("moods"),MOODS,null);paint();
+}
+function total(){return seq.reduce((a,s)=>a+s.d,0)}
+function elapsed(){let e=0;for(let i=0;i<idx;i++)e+=seq[i].d;return e+(seq[idx]?seq[idx].d-left:0)}
+function paint(){
+  const t=total();$("count").textContent=fmt(t-elapsed());
+  $("prog").style.width=(elapsed()/t*100)+"%";
+  const si=idx%cur.s.length;
+  [...$("steps").children].forEach((li,i)=>li.classList.toggle("on",(running||elapsed()>0)&&i===si&&idx<seq.length));
+}
+function enter(){
+  const st=seq[idx];$("bigcue").textContent=st.c;
+  const sc=scaleFor(st.k);
+  if(sc!==null){sun.style.transitionDuration=st.d+"s";sun.style.transform="scale("+sc+")"}
+  else if(st.k==="free"){sun.style.transitionDuration="3s";sun.style.transform="scale(.8)"}
+  paint();
+}
+function tick(){left-=.25;if(left<=0){idx++;if(idx>=seq.length)return finish();left=seq[idx].d;enter()}paint()}
+function start(){
+  if(idx>=seq.length)build();
+  running=true;$("play").textContent="Pause";
+  if(elapsed()===0)enter();
+  clearInterval(timer);timer=setInterval(tick,250);
+}
+function pause(){running=false;clearInterval(timer);$("play").textContent="Continue";sun.style.transform=getComputedStyle(sun).transform}
+function finish(){
+  running=false;clearInterval(timer);idx=seq.length;left=0;
+  $("bigcue").textContent="Well done. Take one more easy breath";
+  sun.style.transitionDuration="3s";sun.style.transform="scale(.85)";
+  $("play").textContent="Do it again";paint();
+  $("prog").style.width="100%";$("count").textContent="0:00";
+  $("moodbox").hidden=true;$("steps").hidden=true;$("after").classList.add("show");
+  chips($("moodsAfter"),MOODS,null);rateUI();$("savemsg").textContent="";
+}
+function rateUI(){$("rate").innerHTML=RATE.map((r,i)=>`<button type="button" aria-label="${r}" title="${r}" aria-pressed="${rating===i}" data-i="${i}">${i+1}</button>`).join("")+`<small>${rating==null?"1 is not really, 5 is a lot":RATE[rating]}</small>`}
+if($("play")){
+$("play").onclick=()=>running?pause():start();
+$("skip").onclick=()=>{if(idx>=seq.length)return;idx++;if(idx>=seq.length)return finish();left=seq[idx].d;enter()};
+$("reset").onclick=build;
+$("moods").onclick=e=>{const b=e.target.closest("button");if(!b)return;before=+b.dataset.i;chips($("moods"),MOODS,before)};
+$("moodsAfter").onclick=e=>{const b=e.target.closest("button");if(!b)return;after=+b.dataset.i;chips($("moodsAfter"),MOODS,after)};
+$("rate").onclick=e=>{const b=e.target.closest("button");if(!b)return;rating=+b.dataset.i;rateUI()};
+$("saveM").onclick=async()=>{
+  if(saved)return;
+  if(after==null){$("savemsg").textContent="Pick how you feel now first.";return}
+  const entry={n:cur.n,ex:cur.id,mins:cur.m,b:before,a:after,r:rating==null?null:rating+1,at:Date.now()};
+  $("saveM").disabled=true;$("savemsg").textContent="Saving…";
+  const ok=await store.add(entry);
+  $("saveM").disabled=false;
+  if(ok){saved=true;$("savemsg").textContent="Saved. Thank you for taking this time."; if($("seeM"))$("seeM").hidden=false}
+};
+}
+// filters and cards
+if($("filters"))$("filters").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
+function match(x){if(filter==="all")return true;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
+function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
+if($("filters"))$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;[...$("filters").children].forEach(c=>c.setAttribute("aria-pressed",c===b));cards()};
+if($("grid"))$("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;location.href="move.html?ex="+encodeURIComponent(b.dataset.x)};
+
+// ---------- moments store: account (db) or this device (localStorage) ----------
+const KEY="mindfully-move-moments";
+const norm=e=>e&&e.v===2?{...e,v:3,b:e.b==null?null:5-e.b,a:e.a==null?null:5-e.a}:e;
+let log=[];try{log=JSON.parse(localStorage.getItem(KEY)||"[]").map(norm)}catch(e){log=[]}
+const store={mode:"local",col:null,
+  async add(e){
+    if(this.mode==="account"){
+      try{await this.col.add(e);return true}
+      catch(err){$("savemsg").textContent=err&&err.code==="quota_exceeded"?"Your moments are full. Please contact us.":"Couldn't save to your account. Saved on this device instead.";}
+    }
+    log.unshift(e);log=log.slice(0,365);try{localStorage.setItem(KEY,JSON.stringify(log))}catch(x){}
+    renderLog();return true;
+  }};
+const now=Date.now(),D=864e5;
+const SAMPLE=[{n:"Five senses walk",mins:5,b:1,a:3,r:5,at:now-.8*D},{n:"Shoulder release",mins:1,b:0,a:2,r:4,at:now-1.9*D},{n:"Breathe and reach",mins:2,b:2,a:4,r:4,at:now-2.7*D},{n:"Seated twist",mins:2,b:1,a:2,r:3,at:now-5.2*D}];
+const dayNo=t=>{const d=new Date(t);return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/D)};
+function when(t){const days=dayNo(Date.now())-dayNo(t);const d=new Date(t);const hm=d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});return days===0?"Today, "+hm:days===1?"Yesterday, "+hm:d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})}
+function streaks(rows){
+  const days=[...new Set(rows.map(r=>dayNo(r.at)))].sort((a,b)=>a-b);const set=new Set(days);
+  const today=dayNo(Date.now());let d=set.has(today)?today:today-1,c=0;while(set.has(d)){c++;d--}
+  let best=0,run=0;days.forEach((x,i)=>{run=i&&x===days[i-1]+1?run+1:1;best=Math.max(best,run)});
+  return{cur:c,best,doneToday:set.has(today)};
+}
+function renderLog(){
+  if(!$("streak"))return;
+  const real=log.length>0,rows=real?log:SAMPLE;
+  $("sample").hidden=real;$("clear").hidden=!(real&&store.mode==="local");
+  const st=streaks(rows);
+  $("streak").textContent=st.cur;$("streakl").textContent=st.cur===1?"day streak":"day streak";
+  $("streaknote").textContent=st.doneToday?"You took a moment today. Lovely.":st.cur?"Take a moment today to keep it going.":"Take a moment today to start a new streak.";
+  const withBoth=rows.filter(r=>r.b!=null&&r.a!=null);
+  const better=withBoth.filter(r=>r.a>r.b).length;
+  const rated=rows.filter(r=>r.r);const avg=rated.length?(rated.reduce((a,r)=>a+r.r,0)/rated.length).toFixed(1):"–";
+  const mins=rows.reduce((a,r)=>a+(r.mins||0),0);
+  $("stats").innerHTML=[[st.best,"longest streak"],[rows.length,"moments"],[mins+" min","moving"],[withBoth.length?Math.round(better/withBoth.length*100)+"%":"–","felt better after"],[avg+(rated.length?" / 5":""),"average help"]].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join("");
+  const counts={};rows.forEach(r=>{const k=dayNo(r.at);counts[k]=(counts[k]||0)+1});
+  const today=dayNo(Date.now()),wd=new Date().getDay(),startDay=today-wd-21;
+  let html=["S","M","T","W","T","F","S"].map(h=>`<span class="h">${h}</span>`).join("");
+  for(let i=0;i<28;i++){const dn=startDay+i,c=counts[dn]||0;const lv=c>=3?3:c;html+=`<span class="d${dn>today?" f":""}${lv?" l"+lv:""}${dn===today?" t":""}" title="${c} moment${c===1?"":"s"}"></span>`}
+  $("cal").innerHTML=html;
+  $("entries").innerHTML=rows.slice(0,8).map(r=>`<li><span><b>${esc(r.n)}</b><br><span class="when">${esc(when(r.at))}</span></span><span class="shift">${r.b==null?"":esc(MOODS[r.b]||"")+" to "}${esc(MOODS[r.a]||"")}${r.r?`<br><span class="stars" aria-label="Helped ${r.r} of 5">${"★".repeat(r.r)}${"☆".repeat(5-r.r)}</span>`:""}</span></li>`).join("");
+}
+if($("clear"))$("clear").onclick=()=>{log=[];try{localStorage.removeItem(KEY)}catch(e){}renderLog()};
+
+// ---------- mailing list (Netlify Forms) ----------
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+if($("joinf"))$("joinf").onsubmit=async e=>{
+  e.preventDefault();
+  const email=$("jemail").value.trim();
+  if(!emailOk(email)){$("jmsg").textContent="Please enter a valid email address.";$("jemail").focus();return}
+  if(!$("jok").checked){$("jmsg").textContent="Please tick the box so we know you'd like our emails.";return}
+  $("jbtn").disabled=true;$("jmsg").textContent="Signing you up…";
+  try{
+    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData($("joinf"))).toString()});
+    if(!r.ok)throw new Error(r.status);
+    $("jmsg").textContent="You're on the list. Welcome!";$("joinf").reset();
+  }catch(err){$("jmsg").textContent="That didn't go through. Please try again in a moment."}
+  $("jbtn").disabled=false;
+};
+
+if($("grid"))cards();
+renderLog();
+if($("play")){const q=new URLSearchParams(location.search).get("ex");cur=EX.find(x=>x.id===q)||cur;build();}
+for(const a of document.querySelectorAll("nav ul a"))if(a.getAttribute("href")===(location.pathname.split("/").pop()||"index.html"))a.setAttribute("aria-current","page");
+
+
+}

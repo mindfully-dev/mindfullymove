@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your moments · Mindfully Move</title>
+<meta name="description" content="Small, guided movements for your mind. Stretch, breathe and walk your way back to yourself in one to five minutes.">
+<meta property="og:title" content="Mindfully Move">
+<meta property="og:description" content="Small, guided movements for your mind, in one to five minutes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/><path d="M2 21h22" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/></svg>Mindfully Move</a>
+  <ul><li><a href="move.html">Take a moment</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="how.html">How it works</a></li><li><a href="moments.html">Your moments</a></li><li><a href="join.html">Join us</a></li></ul>
+</div></nav>
+
+<main class="band page" id="moments"><div class="wrap">
+  <div class="intro" style="margin:0"><h1>Your moments</h1><p id="who">Your moments, streaks and ratings are saved privately in this browser on this device. Nothing is sent anywhere.</p></div>
+  <div class="dash">
+    <div>
+      <div class="streak"><b id="streak">0</b><span id="streakl">day streak</span></div>
+      <p class="status" id="streaknote">Take a moment today to keep it going.</p>
+      <div class="stats" id="stats"></div>
+      <div class="cal" id="cal" aria-label="Your last four weeks"></div>
+      <p class="status">Last four weeks. Darker days had more moments.</p>
+    </div>
+    <div>
+      <ul class="entries" id="entries"></ul>
+      <p class="note" id="sample" style="margin-top:10px">These are example moments. They disappear once you save your first one.</p>
+      <p class="status" id="loadnote" aria-live="polite"></p>
+      <button class="ghost" id="clear" style="margin-top:14px" hidden>Clear moments on this device</button>
+    </div>
+  </div>
+</div></main>
+
+<footer><div class="wrap"><span>Mindfully Move. Not medical care. If you're in crisis, call or text 9-8-8.</span><span>Be gentle with yourself today.</span></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

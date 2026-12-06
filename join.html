@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join us · Mindfully Move</title>
+<meta name="description" content="Small, guided movements for your mind. Stretch, breathe and walk your way back to yourself in one to five minutes.">
+<meta property="og:title" content="Mindfully Move">
+<meta property="og:description" content="Small, guided movements for your mind, in one to five minutes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/><path d="M2 21h22" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/></svg>Mindfully Move</a>
+  <ul><li><a href="move.html">Take a moment</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="how.html">How it works</a></li><li><a href="moments.html">Your moments</a></li><li><a href="join.html">Join us</a></li></ul>
+</div></nav>
+
+<main class="band page" id="join"><div class="wrap join">
+  <div><h1>Get a gentle note now and then</h1><p class="lead">A new movement to try and a small idea for looking after yourself, every couple of weeks. No spam, and you can leave any time.</p></div>
+  <form id="joinf" name="mailing" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="mailing">
+    <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+    <label for="jname">First name<input type="text" id="jname" name="first_name" autocomplete="given-name" maxlength="60"></label>
+    <label for="jemail">Email<input type="email" id="jemail" name="email" autocomplete="email" maxlength="120" required></label>
+    <label class="ck" for="jok"><input type="checkbox" id="jok" name="consent" value="yes"><span>Yes, send me emails from Mindfully Move. I can unsubscribe any time.</span></label>
+    <div class="ctrl"><button class="go" id="jbtn" type="submit">Sign me up</button></div>
+    <p class="msg" id="jmsg" aria-live="polite"></p>
+  </form>
+</div></main>
+
+<footer><div class="wrap"><span>Mindfully Move. Not medical care. If you're in crisis, call or text 9-8-8.</span><span>Be gentle with yourself today.</span></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

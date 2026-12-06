@@ -2,8 +2,14 @@
 
 This folder is the whole website. There is nothing to install or build.
 
-- `index.html`: the website (page, styles and code in one file)
+- `index.html`: home page (logo and introduction)
+- `move.html`: Take a moment (guided player; `move.html?ex=walk` opens a given exercise)
+- `exercises.html`, `how.html`, `moments.html`, `join.html`: the other pages
+- `styles.css`: the look, shared by every page
+- `app.js`: exercises and code, shared by every page
 - `favicon.svg`: the small sun icon shown in the browser tab
+
+The site deploys automatically: Netlify publishes every push to `main` (no build command, publish directory `.`).
 
 ## Publish on Netlify (about 5 minutes)
 

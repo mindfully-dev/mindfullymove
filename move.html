@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take a moment · Mindfully Move</title>
+<meta name="description" content="Small, guided movements for your mind. Stretch, breathe and walk your way back to yourself in one to five minutes.">
+<meta property="og:title" content="Mindfully Move">
+<meta property="og:description" content="Small, guided movements for your mind, in one to five minutes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/><path d="M2 21h22" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round"/></svg>Mindfully Move</a>
+  <ul><li><a href="move.html">Take a moment</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="how.html">How it works</a></li><li><a href="moments.html">Your moments</a></li><li><a href="join.html">Join us</a></li></ul>
+</div></nav>
+
+<main class="hero band page" id="top"><div class="wrap">
+  <div class="intro">
+    <h1>Take a moment</h1>
+    <p>Follow the sun as you breathe, and come back to yourself in a few minutes.</p>
+  </div>
+  <section class="player" aria-label="Guided exercise">
+    <div class="scene">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <g id="sun"><circle cx="400" cy="330" r="110" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/>
+          <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round"><path d="M400 180v-36"/><path d="M294 224l-25-25"/><path d="M506 224l25-25"/><path d="M250 330h-36"/><path d="M550 330h36"/></g></g>
+        <rect x="0" y="380" width="800" height="140" fill="var(--bg)"/>
+        <path d="M-10 381C120 378 260 384 400 380S660 377 810 382" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M90 418c60-3 120 2 180-1M470 430c70-4 150 3 220-1M250 455c50-2 100 2 150 0" stroke="var(--line)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M150 120q12-12 24 0q12-12 24 0M600 90q10-10 20 0q10-10 20 0" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="count" id="count">2:00</div>
+      <div class="cueonscene" id="bigcue" aria-live="polite">Ready when you are</div>
+    </div>
+    <div class="side">
+      <div><h2 id="exname" style="font-size:28px">Breathe and reach</h2><p class="meta" id="exmeta">2 minutes · standing or seated</p></div>
+      <div class="mood" id="moodbox"><span id="moodq">Before you begin, how are you feeling?</span><div class="chips" id="moods"></div></div>
+      <div class="after" id="after">
+        <div class="mood"><span>And how do you feel now?</span><div class="chips" id="moodsAfter"></div></div>
+        <div class="mood"><span>How much did this moment help?</span><div class="rate" id="rate"></div></div>
+        <div class="ctrl"><button class="go" id="saveM">Save this moment</button><span class="msg" id="savemsg" aria-live="polite"></span><a id="seeM" href="moments.html" hidden>See your moments</a></div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+      <div class="ctrl">
+        <button class="go" id="play">Begin</button>
+        <button class="ghost" id="skip">Next step</button>
+        <button class="ghost" id="reset">Start over</button>
+      </div>
+      <p class="note"><a href="exercises.html">Choose a different exercise</a></p>
+      <p class="note">Move only as far as feels easy. Stop if anything hurts.</p>
+    </div>
+  </section>
+
+<footer><div class="wrap"><span>Mindfully Move. Not medical care. If you're in crisis, call or text 9-8-8.</span><span>Be gentle with yourself today.</span></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
