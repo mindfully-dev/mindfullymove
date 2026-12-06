@@ -219,8 +219,10 @@ a.cta{display:inline-flex;align-items:center;text-decoration:none}
 .bigfig.loop .m-hands2,.ex:hover .m-hands2,.ex:focus-within .m-hands2{animation:m-hands 1.6s ease-in-out infinite reverse}
 .m-box{stroke:var(--ink)}
 /* home: soft, staggered fade-in timed with the sunrise */
-@keyframes softin{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
-.hi span{display:inline-block;animation:softin 1.6s cubic-bezier(.22,.61,.36,1) var(--d,0s) both}
-.soft-in{animation:softin 1.6s cubic-bezier(.22,.61,.36,1) var(--d,0s) both}
-.home .mark{animation:softin 1.4s ease-out both}
+@keyframes softin{from{opacity:0;transform:translate3d(-48px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hi span{display:inline-block;will-change:transform,opacity;animation:softin .8s cubic-bezier(.16,1,.3,1) var(--d,0s) both}
+.soft-in{will-change:transform,opacity;animation:softin .8s cubic-bezier(.16,1,.3,1) var(--d,0s) both}
+.home .mark{animation:fadein .8s ease-out both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.home{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
