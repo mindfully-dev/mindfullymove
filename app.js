@@ -31,7 +31,7 @@ function build(){
   sun.style.transitionDuration="1.2s";sun.style.transform="scale(.62)";
   before=null;after=null;rating=null;saved=false;
   $("moodbox").hidden=false;$("after").classList.remove("show");$("steps").hidden=false;$("savemsg").textContent="";
-  chips($("moods"),MOODS,null);paint();
+  chips($("moods"),MOODS,null);bigFig();paint();
 }
 function total(){return seq.reduce((a,s)=>a+s.d,0)}
 function elapsed(){let e=0;for(let i=0;i<idx;i++)e+=seq[i].d;return e+(seq[idx]?seq[idx].d-left:0)}
@@ -46,20 +46,22 @@ function enter(){
   const sc=scaleFor(st.k);
   if(sc!==null){sun.style.transitionDuration=st.d+"s";sun.style.transform="scale("+sc+")"}
   else if(st.k==="free"){sun.style.transitionDuration="3s";sun.style.transform="scale(.8)"}
+  const P=POSE[cur.id];if(P)setPose(P.s[idx%cur.s.length]||{},Math.min(st.d,6));
   paint();
 }
 function tick(){left-=.25;if(left<=0){idx++;if(idx>=seq.length)return finish();left=seq[idx].d;enter()}paint()}
 function start(){
   if(idx>=seq.length)build();
-  running=true;$("play").textContent="Pause";
+  running=true;$("play").textContent="Pause";if($("bigfig"))$("bigfig").classList.remove("paused");
   if(elapsed()===0)enter();
   clearInterval(timer);timer=setInterval(tick,250);
 }
-function pause(){running=false;clearInterval(timer);$("play").textContent="Continue";sun.style.transform=getComputedStyle(sun).transform}
+function pause(){running=false;if($("bigfig"))$("bigfig").classList.add("paused");clearInterval(timer);$("play").textContent="Continue";sun.style.transform=getComputedStyle(sun).transform}
 function finish(){
   running=false;clearInterval(timer);idx=seq.length;left=0;
   $("bigcue").textContent="Well done. Take one more easy breath";
   sun.style.transitionDuration="3s";sun.style.transform="scale(.85)";
+  {const P=POSE[cur.id];setPose((P&&P.init)||{},2)}
   $("play").textContent="Do it again";paint();
   $("prog").style.width="100%";$("count").textContent="0:00";
   $("moodbox").hidden=true;$("steps").hidden=true;$("after").classList.add("show");
@@ -89,16 +91,41 @@ const G='<path d="M10 74h60" stroke="var(--line)"/>';
 const HEAD=(x=40,y=16)=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--sun)"/>`;
 const LEGS='<path d="M40 50l-9 23M40 50l9 23"/>';
 const FIG={
-reach:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-reach"><path d="M40 29l-12-3-3-17M40 29l12-3 3-17"/></g>',
+reach:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-reach a-l"><path d="M40 29l-12-3-3-17"/></g><g class="m m-reach a-r"><path d="M40 29l12-3 3-17"/></g>',
 shoulders:G+'<g class="m m-shrug">'+HEAD()+'<path d="M40 23v27M28 30h24M28 30l-4 18M52 30l4 18"/></g>'+LEGS+'<path d="M20 22q-4-8 4-10M60 22q4-8-4-10" stroke="var(--soft)" stroke-width="2"/>',
 walk:G+'<g class="m m-walk">'+HEAD(42)+'<path d="M42 23l-2 27M41 31l-10 12M41 31l11 9M40 50l-12 22M40 50l10 22"/></g>',
-neck:G+'<g class="m m-tilt">'+HEAD(44,17)+'</g><path d="M40 23v27M40 30l-10 18M40 30l10 18"/>'+LEGS,
+neck:G+'<g class="m m-tilt">'+HEAD(43,16)+'</g><path d="M40 23v27M40 30l-10 18M40 30l10 18"/>'+LEGS,
 twist:'<path d="M24 52h30M28 52v22M50 52v22M54 52V30" stroke="var(--line)"/>'+HEAD(40,14)+'<path d="M40 21v30M40 51h14l2 22"/><g class="m m-twist"><path d="M40 30l-14 6M40 30l14 6"/></g>',
 shake:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-shake"><path d="M40 30l-16 10M40 30l16 10"/></g><path d="M17 46l-4 3M63 46l4 3M15 40l-5 0M65 40l5 0" stroke="var(--soft)" stroke-width="2"/>',
 box:'<rect x="12" y="12" width="56" height="56" rx="3" stroke="var(--line)"/><rect class="m m-box" x="12" y="12" width="56" height="56" rx="3" pathLength="4" stroke-dasharray="1 3"/>'+HEAD(40,28)+'<path d="M40 35v14M40 49l-6 12M40 49l6 12M40 40l-7 6M40 40l7 6"/>',
 fold:G+'<g class="m m-fold"><path d="M32 44q16-6 26 6M52 46l2 20"/>'+HEAD(62,58)+'</g><path d="M32 44l-4 29M32 44l5 29"/>',
-hands:'<g class="m m-hands"><path d="M22 60V40M22 40l-6-12M22 40l-2-14M22 40l3-14M22 40l7-11M22 40l9-3"/></g><g class="m m-hands2"><path d="M58 60V40M58 40l6-12M58 40l2-14M58 40l-3-14M58 40l-7-11M58 40l-9-3"/></g><circle cx="22" cy="44" r="7" fill="var(--sun)"/><circle cx="58" cy="44" r="7" fill="var(--sun)"/>'
+hands:'<path d="M22 66V44M58 66V44"/><g class="m m-hands"><path d="M22 40l-6-12M22 40l-2-14M22 40l3-14M22 40l7-11M22 40l9-3"/></g><g class="m m-hands2"><path d="M58 40l6-12M58 40l2-14M58 40l-3-14M58 40l-7-11M58 40l-9-3"/></g><circle cx="22" cy="44" r="7" fill="var(--sun)"/><circle cx="58" cy="44" r="7" fill="var(--sun)"/>'
 };
+const DOWN={".a-l":"rotate(-120deg)",".a-r":"rotate(120deg)"},UP={".a-l":"none",".a-r":"none"};
+const POSE={
+reach:{init:DOWN,s:[UP,DOWN,DOWN]},
+shoulders:{s:["loop",{".m-shrug":"translateY(-6px)"},{".m-shrug":"none"}]},
+walk:{s:["loop","loop","loop","loop","loop"]},
+neck:{s:[{".m-tilt":"rotate(24deg)"},{".m-tilt":"none"},{".m-tilt":"rotate(-24deg)"},{".m-tilt":"none"}]},
+twist:{s:[{".m-twist":"none"},{".m-twist":"rotate(22deg) scaleX(.6)"},{".m-twist":"none"},{".m-twist":"rotate(-22deg) scaleX(.6)"}]},
+shake:{s:["loop","loop","loop",{}]},
+box:{s:[{},{},{},{}]},
+fold:{init:{".m-fold":"rotate(-55deg)"},s:[{".m-fold":"none"},{".m-fold":"none"},{".m-fold":"rotate(-55deg)"}]},
+hands:{s:["loop",{".m-hands,.m-hands2":"scale(1.15)"},{".m-hands,.m-hands2":"scale(.45)"}]}
+};
+function bigFig(){
+  const g=$("bigfig");if(!g)return;
+  g.innerHTML=`<g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[cur.id]||""}</g>`;
+  g.classList.remove("loop");setPose((POSE[cur.id]||{}).init||{},0);
+}
+function setPose(p,dur){
+  const g=$("bigfig");if(!g)return;
+  g.querySelectorAll(".m").forEach(el=>{el.style.transition="transform "+dur+"s ease-in-out,stroke-dashoffset "+dur+"s linear";el.style.transform=""});
+  if(p==="loop"){g.classList.add("loop");return}
+  g.classList.remove("loop");
+  for(const sel in p)g.querySelectorAll(sel).forEach(el=>el.style.transform=p[sel]);
+  const bx=g.querySelector(".m-box");if(bx)bx.style.strokeDashoffset=String(-idx);
+}
 const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
 if($("filters"))$("filters").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
 function match(x){if(filter==="all")return true;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}

@@ -193,6 +193,8 @@ details p{margin-top:6px}
 a.cta{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:860px){.loop{grid-template-columns:minmax(0,1fr)}.loop li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 18px;align-items:start}.loop svg{grid-row:1/3;margin:0}.timeline{grid-template-columns:minmax(0,1fr);gap:4px}.timeline:before{left:14px;right:auto;top:14px;bottom:14px;width:1.5px;height:auto}.timeline li{padding:4px 0 14px 46px}.sub.two{grid-template-columns:minmax(0,1fr)}}
 
+.bigfig .m{transform-box:view-box}
+.bigfig.paused .m{animation-play-state:paused!important}
 /* exercise figures: still at rest, they move gently on hover or focus */
 @keyframes m-reach{0%,100%{transform:rotate(0)}50%{transform:scaleY(.55)}}
 @keyframes m-shrug{0%,100%{transform:none}50%{transform:translateY(-4px)}}
@@ -204,16 +206,16 @@ a.cta{display:inline-flex;align-items:center;text-decoration:none}
 @keyframes m-fold{0%,100%{transform:rotate(0)}50%{transform:rotate(-55deg)}}
 @keyframes m-hands{0%,100%{transform:rotate(0)}50%{transform:rotate(-12deg)}}
 .fig .m{transform-box:view-box}
-.m-reach{transform-origin:40px 30px}.m-shrug{transform-origin:40px 30px}.m-tilt{transform-origin:40px 23px}.m-twist{transform-origin:40px 30px}.m-shake{transform-origin:40px 30px}.m-fold{transform-origin:32px 44px}.m-hands{transform-origin:22px 60px}.m-hands2{transform-origin:58px 60px}
-.ex:hover .m-reach,.ex:focus-within .m-reach{animation:m-reach 2.4s ease-in-out infinite}
-.ex:hover .m-shrug,.ex:focus-within .m-shrug{animation:m-shrug 1.6s ease-in-out infinite}
-.ex:hover .m-walk,.ex:focus-within .m-walk{animation:m-walk 1.2s ease-in-out infinite}
-.ex:hover .m-tilt,.ex:focus-within .m-tilt{animation:m-tilt 3s ease-in-out infinite}
-.ex:hover .m-twist,.ex:focus-within .m-twist{animation:m-twist 3s ease-in-out infinite}
-.ex:hover .m-shake,.ex:focus-within .m-shake{animation:m-shake .5s ease-in-out infinite}
-.ex:hover .m-box,.ex:focus-within .m-box{animation:m-box 4s linear infinite}
-.ex:hover .m-fold,.ex:focus-within .m-fold{animation:m-fold 3s ease-in-out infinite}
-.ex:hover .m-hands,.ex:focus-within .m-hands{animation:m-hands 1.6s ease-in-out infinite}
-.ex:hover .m-hands2,.ex:focus-within .m-hands2{animation:m-hands 1.6s ease-in-out infinite reverse}
+.m-reach{transform-origin:40px 29px}.m-shrug{transform-origin:40px 30px}.m-tilt{transform-origin:40px 23px}.m-twist{transform-origin:40px 30px}.m-shake{transform-origin:40px 30px}.m-fold{transform-origin:32px 44px}.m-hands{transform-origin:22px 42px}.m-hands2{transform-origin:58px 42px}
+.bigfig.loop .m-reach,.ex:hover .m-reach,.ex:focus-within .m-reach{animation:m-reach 2.4s ease-in-out infinite}
+.bigfig.loop .m-shrug,.ex:hover .m-shrug,.ex:focus-within .m-shrug{animation:m-shrug 1.6s ease-in-out infinite}
+.bigfig.loop .m-walk,.ex:hover .m-walk,.ex:focus-within .m-walk{animation:m-walk 1.2s ease-in-out infinite}
+.bigfig.loop .m-tilt,.ex:hover .m-tilt,.ex:focus-within .m-tilt{animation:m-tilt 3s ease-in-out infinite}
+.bigfig.loop .m-twist,.ex:hover .m-twist,.ex:focus-within .m-twist{animation:m-twist 3s ease-in-out infinite}
+.bigfig.loop .m-shake,.ex:hover .m-shake,.ex:focus-within .m-shake{animation:m-shake .5s ease-in-out infinite}
+.bigfig.loop .m-box,.ex:hover .m-box,.ex:focus-within .m-box{animation:m-box 4s linear infinite}
+.bigfig.loop .m-fold,.ex:hover .m-fold,.ex:focus-within .m-fold{animation:m-fold 3s ease-in-out infinite}
+.bigfig.loop .m-hands,.ex:hover .m-hands,.ex:focus-within .m-hands{animation:m-hands 1.6s ease-in-out infinite}
+.bigfig.loop .m-hands2,.ex:hover .m-hands2,.ex:focus-within .m-hands2{animation:m-hands 1.6s ease-in-out infinite reverse}
 .m-box{stroke:var(--ink)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
