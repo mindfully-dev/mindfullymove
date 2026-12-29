@@ -167,7 +167,12 @@ function renderLog(){
   const better=withBoth.filter(r=>r.a>r.b).length;
   const rated=rows.filter(r=>r.r);const avg=rated.length?(rated.reduce((a,r)=>a+r.r,0)/rated.length).toFixed(1):"–";
   const mins=rows.reduce((a,r)=>a+(r.mins||0),0);
-  $("stats").innerHTML=[[st.best,"longest streak"],[rows.length,"moments"],[mins+" min","moving"],[withBoth.length?Math.round(better/withBoth.length*100)+"%":"–","felt better after"],[avg+(rated.length?" / 5":""),"average help"]].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join("");
+  {const n=rows.length,days=new Set(rows.map(r=>dayNo(r.at))).size,pl=(k,w)=>k+" "+w+(k===1?"":"s");
+   let t="You've taken "+pl(n,"moment")+" over "+pl(days,"day")+", about "+pl(mins,"minute")+" of moving in all.";
+   if(withBoth.length)t+=" You felt better afterwards "+better+" "+(better===1?"time":"times")+" out of "+withBoth.length+".";
+   if(rated.length)t+=" On average they helped "+avg+" out of 5.";
+   if(st.best>1)t+=" Your longest streak so far is "+st.best+" days.";
+   $("stats").textContent=t;}
   const counts={};rows.forEach(r=>{const k=dayNo(r.at);counts[k]=(counts[k]||0)+1});
   const today=dayNo(Date.now()),wd=new Date().getDay(),startDay=today-wd-21;
   let html=["S","M","T","W","T","F","S"].map(h=>`<span class="h">${h}</span>`).join("");

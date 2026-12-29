@@ -1,10 +1,7 @@
 
-/* VOICE quiet and plain, like a notebook someone kept for themselves
-   IDEA a hand-drawn page: ink lines, one yellow sun, lots of white
-   PICTURE a line-drawn sun on a horizon that rises with each breath in
-   COLOUR near-white paper, soft black ink, one sunflower yellow, a muted blue for links
-   TYPE Atkinson Hyperlegible: friendly, plain, unlike Mindfully's Inter
-   LAYOUT one column, ruled lines between sections, lists instead of card grids */
+/* Mindfully Move
+   A plain, bookish page: one serif (Newsreader), white paper, black ink,
+   old-fashioned blue links, and the yellow sun as the only colour. */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfbf8,#16181b);--ink:light-dark(#23272b,#ecebe6);--soft:light-dark(#6b6f73,#a3a6a8);
 --line:light-dark(#d9d8d2,#34373b);--sun:#f4c542;--sunpale:light-dark(#fbeab3,#4a4126);--blue:light-dark(#3d5a80,#9fb6d6)}
@@ -225,4 +222,63 @@ a.cta{display:inline-flex;align-items:center;text-decoration:none}
 .soft-in{will-change:transform,opacity;animation:slidein 1.6s cubic-bezier(.25,.8,.35,1) var(--d,0s) both,fadein 1.4s ease-in-out var(--d,0s) both}
 .home .mark{animation:fadein 1.6s ease-in-out both}
 .home{overflow-x:clip}
+
+/* ---------- plainer, more personal look ---------- */
+:root{--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1b1b1b,#ececec);--soft:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e2e2e2,#333);--blue:light-dark(#1f47b8,#9db5ff);--sunpale:light-dark(#fdf1c7,#3d3520)}
+body{font:19px/1.65 Newsreader,Georgia,"Times New Roman",serif;font-optical-sizing:auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.005em;line-height:1.2}
+h1{font-size:clamp(34px,4.6vw,46px)}
+h2{font-size:24px}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.wrap{max-width:960px}
+.band{border-top:0}
+nav{position:static;border-bottom:0;background:transparent}
+nav .wrap{padding:22px max(4vw,16px) 6px;align-items:baseline}
+.logo{font-weight:400;font-size:22px;gap:6px}
+.logo svg{width:22px;height:22px;transform:translateY(3px)}
+nav ul{gap:2px 22px;font-size:17px}
+nav ul a{background:none;padding:2px 0}
+nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+nav ul a[aria-current=page]{font-weight:400;text-decoration:underline;text-decoration-color:var(--ink);text-decoration-thickness:1px}
+.letter{max-width:640px}
+.letter h1{margin:8px 0 22px}
+.letter h2{margin:38px 0 10px}
+.letter p{margin:0 0 16px}
+.letter .sign{font-style:italic;color:var(--soft);margin-top:26px}
+.sunrise{width:220px;height:auto;display:block;margin:6px 0 4px -6px}
+.rise{animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(70px)}to{transform:none}}
+figure.inline{float:right;width:150px;margin:4px 0 12px 24px}
+figure.inline svg{width:100%;height:auto;display:block}
+details{padding:10px 0}
+summary{font-weight:600}
+.intro p,.lead{color:var(--soft)}
+.go,.ghost{border-radius:2px;font-weight:400;font-size:17px;border-width:1px;min-height:44px}
+.go{font-weight:600}
+.chip{border-radius:2px;font-size:16px}
+.rate button{border-width:1px}
+.scene{border-width:1px;border-radius:2px}
+.cueonscene{font-weight:500;font-style:italic}
+.steps li{font-size:17px}
+.steps li.on{font-weight:600}
+.ex .fig{border:0;background:transparent}
+.ex:hover{background:transparent;padding-left:0;padding-right:0}
+.ex:hover h3{text-decoration:underline;text-underline-offset:4px}
+.ex .tags{font-size:15px}
+.stats{display:block;border:0;padding:0;margin:16px 0 22px;font-size:18px;color:var(--ink)}
+.streak b{font-weight:400}
+.join input[type=text],.join input[type=email]{border-radius:2px;border-width:1px;font-size:17px}
+footer{border-top:0;font-size:16px}
+footer{padding:40px max(4vw,16px) 48px}
+footer .wrap{max-width:960px;margin:0 auto;display:block}
+footer p{max-width:640px}
+.scene .rays{animation-duration:160s}
+@media(max-width:600px){figure.inline{width:110px;margin-left:14px}body{font-size:18px}}
+nav{padding:0 max(4vw,16px)}
+nav .wrap{padding:22px 0 6px}
+.letter{max-width:960px}
+.letter>*{max-width:640px}
+.sunrise{overflow:hidden}
+.ex .tags{gap:2px 6px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
