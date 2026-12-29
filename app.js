@@ -88,7 +88,7 @@ $("saveM").onclick=async()=>{
 // filters and cards
 // small line drawings for each exercise (viewBox 0 0 80 80)
 const G='<path d="M10 74h60" stroke="var(--line)"/>';
-const HEAD=(x=40,y=16)=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--sun)"/>`;
+const HEAD=(x=40,y=16)=>`<path d="M${x-1} ${y-7}c-5 0-8 4-8 7 0 5 4 8 8 8 5 0 8-4 8-8 0-4-3-7-7-7.5"/>`;
 const LEGS='<path d="M40 50l-9 23M40 50l9 23"/>';
 const FIG={
 reach:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-reach a-l"><path d="M40 29l-12-3-3-17"/></g><g class="m m-reach a-r"><path d="M40 29l12-3 3-17"/></g>',
@@ -99,7 +99,7 @@ twist:'<path d="M24 52h30M28 52v22M50 52v22M54 52V30" stroke="var(--line)"/>'+HE
 shake:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-shake"><path d="M40 30l-16 10M40 30l16 10"/></g><path d="M17 46l-4 3M63 46l4 3M15 40l-5 0M65 40l5 0" stroke="var(--soft)" stroke-width="2"/>',
 box:'<rect x="12" y="12" width="56" height="56" rx="3" stroke="var(--line)"/><rect class="m m-box" x="12" y="12" width="56" height="56" rx="3" pathLength="4" stroke-dasharray="1 3"/>'+HEAD(40,28)+'<path d="M40 35v14M40 49l-6 12M40 49l6 12M40 40l-7 6M40 40l7 6"/>',
 fold:G+'<g class="m m-fold"><path d="M32 44q16-6 26 6M52 46l2 20"/>'+HEAD(62,58)+'</g><path d="M32 44l-4 29M32 44l5 29"/>',
-hands:'<path d="M22 66V44M58 66V44"/><g class="m m-hands"><path d="M22 40l-6-12M22 40l-2-14M22 40l3-14M22 40l7-11M22 40l9-3"/></g><g class="m m-hands2"><path d="M58 40l6-12M58 40l2-14M58 40l-3-14M58 40l-7-11M58 40l-9-3"/></g><circle cx="22" cy="44" r="7" fill="var(--sun)"/><circle cx="58" cy="44" r="7" fill="var(--sun)"/>'
+hands:'<path d="M22 66V44M58 66V44"/><g class="m m-hands"><path d="M22 40l-6-12M22 40l-2-14M22 40l3-14M22 40l7-11M22 40l9-3"/></g><g class="m m-hands2"><path d="M58 40l6-12M58 40l2-14M58 40l-3-14M58 40l-7-11M58 40l-9-3"/></g><path d="M15 45c0-5 3-8 7-8 5 0 7 4 7 7 0 5-4 7-7 7-4 0-7-2-7-6z" fill="var(--sun)"/><path d="M51 45c0-5 3-8 7-8 5 0 7 4 7 7 0 5-4 7-7 7-4 0-7-2-7-6z" fill="var(--sun)"/>'
 };
 const DOWN={".a-l":"rotate(-120deg)",".a-r":"rotate(120deg)"},UP={".a-l":"none",".a-r":"none"};
 const POSE={
@@ -115,7 +115,7 @@ hands:{s:["loop",{".m-hands,.m-hands2":"scale(1.15)"},{".m-hands,.m-hands2":"sca
 };
 function bigFig(){
   const g=$("bigfig");if(!g)return;
-  g.innerHTML=`<g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[cur.id]||""}</g>`;
+  g.innerHTML=`<g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${FIG[cur.id]||""}</g>`;
   g.classList.remove("loop");setPose((POSE[cur.id]||{}).init||{},0);
 }
 function setPose(p,dur){
@@ -126,7 +126,7 @@ function setPose(p,dur){
   for(const sel in p)g.querySelectorAll(sel).forEach(el=>el.style.transform=p[sel]);
   const bx=g.querySelector(".m-box");if(bx)bx.style.strokeDashoffset=String(-idx);
 }
-const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
+const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
 if($("filters"))$("filters").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
 function match(x){if(filter==="all")return true;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
 function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
