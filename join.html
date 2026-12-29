@@ -14,19 +14,26 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil-sm"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="15" r="6" fill="var(--sun)"/><path d="M3 21.5c6-.6 14 .5 20-.3" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg><i>Mindfully Move</i></a>
   <ul><li><a href="move.html">Take a moment</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="how.html">How it works</a></li><li><a href="moments.html">Your moments</a></li><li><a href="join.html">Newsletter</a></li></ul>
 </div></nav>
 
 <main class="band page" id="join"><div class="wrap join">
-  <div><h1>The newsletter</h1><p class="lead">Every couple of weeks we send one short email: a new movement to try and a small idea for looking after yourself. That's all. You can unsubscribe whenever you like.</p></div>
+  <div><h1>The newsletter</h1><p class="lead">Every couple of weeks, a short email from us. No spam, no selling, and you can unsubscribe whenever you like. Here's what you'll find in it:</p>
+    <ul class="inbox">
+      <li><svg viewBox="0 0 60 60" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8c-4 0-6 3-6 6s3 6 6 6 6-3 6-6-2-6-5-6"/><path d="M28 20c0 8 1 15 0 22M28 42l-7 12M28 42l7 12M28 26l-10-10M28 26l10-10"/></g></svg><div><h3>A movement to try</h3><p>One new exercise, with a little drawing of how it goes. Usually something you can do at your desk or on a short walk.</p></div></li>
+      <li><svg viewBox="0 0 60 60" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10c10 1 22-1 32 0 1 14-1 27 0 40-11 1-21-1-32 0-1-13 1-26 0-40z"/><path d="M21 21c6 0 12 1 18 0M21 29c6 0 11 1 16 0M21 37c4 0 8 1 11 0"/></g></svg><div><h3>Notes on moving more</h3><p>Short blog-style pieces on physical health and activity: sleep, stretching, getting outside, and finding movement you actually enjoy.</p></div></li>
+      <li><svg viewBox="0 0 60 60" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 50C14 40 8 31 9 22c1-7 7-11 12-10 4 0 7 3 9 7 2-4 5-7 9-7 6 0 11 4 11 11 0 9-7 18-20 27z" fill="var(--sun)"/></g></svg><div><h3>Talking about mental health</h3><p>Stories, advocacy and resources, because looking after your mind deserves the same care as looking after your body.</p></div></li>
+    </ul>
+  </div>
   <form id="joinf" name="mailing" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
     <input type="hidden" name="form-name" value="mailing">
     <p hidden><label>Leave this empty <input name="bot-field"></label></p>
     <label for="jname">First name<input type="text" id="jname" name="first_name" autocomplete="given-name" maxlength="60"></label>
     <label for="jemail">Email<input type="email" id="jemail" name="email" autocomplete="email" maxlength="120" required></label>
-    <label class="ck" for="jok"><input type="checkbox" id="jok" name="consent" value="yes"><span>Yes, send me emails from Mindfully Move. I can unsubscribe any time.</span></label>
+    <label class="ck" for="jok"><input type="checkbox" id="jok" name="consent" value="yes"><span>Yes, send me the Mindfully Move newsletter. I can unsubscribe any time.</span></label>
     <div class="ctrl"><button class="go" id="jbtn" type="submit">Sign me up</button></div>
     <p class="msg" id="jmsg" aria-live="polite"></p>
   </form>

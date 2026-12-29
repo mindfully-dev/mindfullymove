@@ -307,4 +307,9 @@ nav .wrap{padding:22px 0 6px}
 /* handwritten name */
 .hello h1 i{font-family:Caveat,cursive;font-style:normal;font-weight:700;font-size:1.28em;line-height:.9;letter-spacing:0;display:inline-block;transform:rotate(-2deg);margin-left:.06em}
 .logo i{font-family:Caveat,cursive;font-style:normal;font-weight:700;font-size:30px;line-height:1}
+.inbox{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+.inbox li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.inbox svg{width:44px;height:44px}
+.inbox h3{font-size:19px;margin:2px 0 4px}
+.inbox p{margin:0;color:var(--soft);font-size:17px;line-height:1.55}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
