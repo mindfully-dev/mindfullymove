@@ -304,4 +304,7 @@ nav .wrap{padding:22px 0 6px}
 .scene{border:0;background:transparent}
 .scene .bird{stroke-width:2}
 .cueonscene{font-style:italic}
+/* handwritten name */
+.hello h1 i{font-family:Caveat,cursive;font-style:normal;font-weight:700;font-size:1.28em;line-height:.9;letter-spacing:0;display:inline-block;transform:rotate(-2deg);margin-left:.06em}
+.logo i{font-family:Caveat,cursive;font-style:normal;font-weight:700;font-size:30px;line-height:1}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
