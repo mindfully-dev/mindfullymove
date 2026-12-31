@@ -327,4 +327,19 @@ nav .wrap{padding:22px 0 6px}
 @media(max-width:760px){.reasons{grid-template-columns:1fr}}
 .contact .hero2{min-height:0;padding:24px 0 8px}
 footer .copy{margin-top:14px;font-size:14px;color:var(--soft)}
+/* mood filters + yoga figures */
+.filters{display:grid;gap:12px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flabel{font-style:italic;color:var(--soft);margin-right:6px;font-size:17px}
+.m-spine{transform-origin:34px 52px}.m-tree{transform-origin:40px 29px}.m-war{transform-origin:40px 30px}.m-child{transform-origin:56px 56px}.m-push{transform-origin:40px 73px}
+@keyframes m-spine{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes m-tree{0%,100%{transform:scaleY(.45)}40%,70%{transform:none}}
+@keyframes m-war{0%,100%{transform:scaleX(.35)}40%,70%{transform:none}}
+@keyframes m-child{0%,100%{transform:rotate(28deg)}40%,70%{transform:none}}
+@keyframes m-push{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(-24deg)}}
+.ex:hover .m-spine,.ex:focus-within .m-spine{animation:m-spine 3s ease-in-out infinite}
+.ex:hover .m-tree,.ex:focus-within .m-tree{animation:m-tree 3s ease-in-out infinite}
+.ex:hover .m-war,.ex:focus-within .m-war{animation:m-war 3s ease-in-out infinite}
+.ex:hover .m-child,.ex:focus-within .m-child{animation:m-child 4s ease-in-out infinite}
+.ex:hover .m-push,.ex:focus-within .m-push{animation:m-push 1.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

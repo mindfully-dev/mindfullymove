@@ -1,22 +1,28 @@
 {
 const EX=[
-{id:"reach",n:"Breathe and reach",m:2,where:["desk","standing"],d:"Lift your arms with each inhale and float them down as you exhale.",r:6,s:[["in",4,"Breathe in, raise your arms overhead"],["out",6,"Breathe out, float your arms down"],["hold",10,"Rest your hands. Notice your shoulders"]]},
-{id:"shoulders",n:"Shoulder release",m:1,where:["desk"],d:"Roll and drop the tension that builds up while you sit or study.",r:3,s:[["free",8,"Roll your shoulders slowly backward"],["in",4,"Breathe in, lift shoulders to your ears"],["out",6,"Sigh out and let them drop"]]},
-{id:"walk",n:"Five senses walk",m:5,where:["outside","standing"],d:"A slow walk that brings you back to the present, one sense at a time.",r:1,s:[["free",60,"Walk slowly. Find five things you can see"],["free",60,"Notice four things you can feel"],["free",60,"Listen for three sounds"],["free",60,"Find two things you can smell"],["free",60,"Notice one thing you are grateful for"]]},
-{id:"neck",n:"Soft neck stretch",m:1,where:["desk"],d:"Easy side tilts to loosen a stiff neck and slow your breathing.",r:2,s:[["out",8,"Tilt your right ear toward your shoulder"],["in",4,"Breathe in, return to centre"],["out",8,"Tilt your left ear toward your shoulder"],["in",4,"Breathe in, return to centre"]]},
-{id:"twist",n:"Seated twist",m:2,where:["desk"],d:"A gentle twist in your chair to wake up your spine.",r:4,s:[["in",4,"Sit tall and breathe in"],["out",8,"Breathe out, turn gently to the right"],["in",4,"Breathe in, come back to centre"],["out",8,"Breathe out, turn gently to the left"]]},
-{id:"shake",n:"Shake it out",m:1,where:["standing"],d:"Loosen up hands, arms and legs to release restless energy.",r:1,s:[["free",15,"Shake out your hands"],["free",15,"Let your arms join in"],["free",15,"Bounce softly through your knees"],["hold",15,"Stand still. Feel the buzz settle"]]},
-{id:"box",n:"Box breathing steps",m:3,where:["standing","outside"],d:"Take one step on each count to pair a steady breath with gentle walking.",r:5,s:[["in",4,"Step and breathe in for four"],["hold",4,"Step and hold for four"],["out",4,"Step and breathe out for four"],["hold",4,"Step and rest for four"]]},
-{id:"fold",n:"Fold and rise",m:2,where:["standing"],d:"Hang forward like a rag doll, then roll up slowly one bone at a time.",r:4,s:[["out",8,"Breathe out, soften your knees and fold forward"],["free",6,"Hang loose. Let your head be heavy"],["in",8,"Breathe in, roll up slowly"]]},
-{id:"hands",n:"Hand and wrist reset",m:1,where:["desk"],d:"Ease tired hands after typing or scrolling.",r:3,s:[["free",8,"Circle your wrists slowly"],["in",4,"Spread your fingers wide as you breathe in"],["out",6,"Make a soft fist as you breathe out"]]}
+{id:"reach",mood:["tense","scattered"],n:"Breathe and reach",m:2,where:["desk","standing"],d:"Lift your arms with each inhale and float them down as you exhale.",r:6,s:[["in",4,"Breathe in, raise your arms overhead"],["out",6,"Breathe out, float your arms down"],["hold",10,"Rest your hands. Notice your shoulders"]]},
+{id:"shoulders",mood:["tense"],n:"Shoulder release",m:1,where:["desk"],d:"Roll and drop the tension that builds up while you sit or study.",r:3,s:[["free",8,"Roll your shoulders slowly backward"],["in",4,"Breathe in, lift shoulders to your ears"],["out",6,"Sigh out and let them drop"]]},
+{id:"walk",mood:["scattered","low"],n:"Five senses walk",m:5,where:["outside","standing"],d:"A slow walk that brings you back to the present, one sense at a time.",r:1,s:[["free",60,"Walk slowly. Find five things you can see"],["free",60,"Notice four things you can feel"],["free",60,"Listen for three sounds"],["free",60,"Find two things you can smell"],["free",60,"Notice one thing you are grateful for"]]},
+{id:"neck",mood:["tense"],n:"Soft neck stretch",m:1,where:["desk"],d:"Easy side tilts to loosen a stiff neck and slow your breathing.",r:2,s:[["out",8,"Tilt your right ear toward your shoulder"],["in",4,"Breathe in, return to centre"],["out",8,"Tilt your left ear toward your shoulder"],["in",4,"Breathe in, return to centre"]]},
+{id:"twist",mood:["low","tense"],n:"Seated twist",m:2,where:["desk"],d:"A gentle twist in your chair to wake up your spine.",r:4,s:[["in",4,"Sit tall and breathe in"],["out",8,"Breathe out, turn gently to the right"],["in",4,"Breathe in, come back to centre"],["out",8,"Breathe out, turn gently to the left"]]},
+{id:"shake",mood:["restless","low"],n:"Shake it out",m:1,where:["standing"],d:"Loosen up hands, arms and legs to release restless energy.",r:1,s:[["free",15,"Shake out your hands"],["free",15,"Let your arms join in"],["free",15,"Bounce softly through your knees"],["hold",15,"Stand still. Feel the buzz settle"]]},
+{id:"box",mood:["restless","scattered"],n:"Box breathing steps",m:3,where:["standing","outside"],d:"Take one step on each count to pair a steady breath with gentle walking.",r:5,s:[["in",4,"Step and breathe in for four"],["hold",4,"Step and hold for four"],["out",4,"Step and breathe out for four"],["hold",4,"Step and rest for four"]]},
+{id:"fold",mood:["tense","restless"],n:"Fold and rise",m:2,where:["standing"],d:"Hang forward like a rag doll, then roll up slowly one bone at a time.",r:4,s:[["out",8,"Breathe out, soften your knees and fold forward"],["free",6,"Hang loose. Let your head be heavy"],["in",8,"Breathe in, roll up slowly"]]},
+{id:"hands",mood:["tense"],n:"Hand and wrist reset",m:1,where:["desk"],d:"Ease tired hands after typing or scrolling.",r:3,s:[["free",8,"Circle your wrists slowly"],["in",4,"Spread your fingers wide as you breathe in"],["out",6,"Make a soft fist as you breathe out"]]},
+{id:"catcow",yoga:1,mood:["tense","low"],n:"Chair cat-cow",m:2,where:["desk"],d:"A seated yoga classic. Arch and round your back in time with your breath.",r:6,s:[["in",5,"Breathe in, lift your chest and arch"],["out",5,"Breathe out, round your spine"]]},
+{id:"tree",yoga:1,mood:["scattered","restless"],n:"Tree pose",m:2,where:["standing"],d:"Balance on one leg and grow tall. A quick way to steady a busy mind.",r:2,s:[["free",6,"Rest one foot on your ankle or calf"],["in",5,"Breathe in, raise your arms overhead"],["hold",20,"Hold and breathe. Wobbling is part of it"],["out",6,"Breathe out, lower arms, switch legs"]]},
+{id:"warrior",yoga:1,mood:["low"],n:"Warrior breath",m:2,where:["standing"],d:"Step wide, bend a knee and open your arms. Strong and steady, for low-energy days.",r:4,s:[["free",6,"Step wide and bend your front knee"],["in",5,"Breathe in, open your arms out wide"],["hold",10,"Hold. Look past your front hand"],["out",6,"Breathe out, hands to your heart"]]},
+{id:"child",yoga:1,mood:["tense","restless"],n:"Child's pose rest",m:3,where:["floor"],d:"Kneel and fold forward to rest. Lets your whole back and mind soften.",r:4,s:[["in",5,"Kneel and sit back on your heels"],["out",8,"Breathe out, fold forward, arms ahead"],["hold",20,"Rest your forehead. Breathe into your back"],["in",6,"Breathe in, sit up slowly"]]},
+{id:"wallpush",mood:["low","restless"],n:"Wall push-ups",m:1,where:["standing"],d:"A gentle strength boost against any wall. Wakes you up without breaking a sweat.",r:8,s:[["out",3,"Breathe out and lean into the wall"],["in",3,"Breathe in and push back to standing"]]}
 ];
-const FILTERS=[["all","All"],["desk","At my desk"],["standing","Standing"],["outside","Outside"],["1","1 minute"],["2","2 to 3 minutes"],["5","5 minutes"]];
+const MOODF=[["m:tense","Tense"],["m:restless","Restless"],["m:low","Low on energy"],["m:scattered","Scattered"]];
+const FILTERS=[["all","All"],["yoga","Yoga"],["desk","At my desk"],["standing","Standing"],["floor","On the floor"],["outside","Outside"],["1","1 min"],["2","2–3 min"],["5","5 min"]];
 const MOODS=["Tense","Restless","Okay","Calm","Light"];
 const RATE=["Not really","A little","Somewhat","Quite a bit","A lot"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const where={desk:"Desk",standing:"Standing",outside:"Outside"};
+const where={desk:"Desk",standing:"Standing",outside:"Outside",floor:"On the floor"};
 let cur=EX[0],seq=[],idx=0,left=0,running=false,timer=null,before=null,after=null,rating=null,saved=false,filter="all";
 const sun=$("sun");
 function scaleFor(k){return k==="in"?1:k==="out"?.62:null}
@@ -99,6 +105,11 @@ twist:'<path d="M24 52h30M28 52v22M50 52v22M54 52V30" stroke="var(--line)"/>'+HE
 shake:G+HEAD()+'<path d="M40 23v27"/>'+LEGS+'<g class="m m-shake"><path d="M40 30l-16 10M40 30l16 10"/></g><path d="M17 46l-4 3M63 46l4 3M15 40l-5 0M65 40l5 0" stroke="var(--soft)" stroke-width="2"/>',
 box:'<rect x="12" y="12" width="56" height="56" rx="3" stroke="var(--line)"/><rect class="m m-box" x="12" y="12" width="56" height="56" rx="3" pathLength="4" stroke-dasharray="1 3"/>'+HEAD(40,28)+'<path d="M40 35v14M40 49l-6 12M40 49l6 12M40 40l-7 6M40 40l7 6"/>',
 fold:G+'<g class="m m-fold"><path d="M32 44q16-6 26 6M52 46l2 20"/>'+HEAD(62,58)+'</g><path d="M32 44l-4 29M32 44l5 29"/>',
+catcow:'<path d="M20 52h28M22 52v22M46 52v22M20 52V30" stroke="var(--line)"/><path d="M34 52h16l2 22"/><g class="m m-spine"><path d="M34 52c-1-8 0-16 0-24"/>'+HEAD(34,20)+'<path d="M34 34l9 9 7 9"/></g>',
+tree:G+HEAD()+'<path d="M40 23v27M40 50l-1 23M40 50l9 8-8 6"/><g class="m m-tree"><path d="M40 29l-10-4-5-16M40 29l10-4 5-16"/></g>',
+warrior:G+HEAD()+'<path d="M40 23v25M40 48l-14 9-5 16M40 48l20 25"/><g class="m m-war"><path d="M40 30H17M40 30h23"/></g>',
+child:G+'<path d="M64 73H44l12-17"/><g class="m m-child"><path d="M56 56L33 64"/>'+HEAD(26,65)+'<path d="M36 64L10 72"/></g>',
+wallpush:'<path d="M20 6v68" stroke="var(--line)"/>'+G+'<g class="m m-push">'+HEAD()+'<path d="M40 23v27M40 50l-6 23M40 50l6 23M40 30l-11 2"/></g>',
 hands:'<path d="M22 66V44M58 66V44"/><g class="m m-hands"><path d="M22 40l-6-12M22 40l-2-14M22 40l3-14M22 40l7-11M22 40l9-3"/></g><g class="m m-hands2"><path d="M58 40l6-12M58 40l2-14M58 40l-3-14M58 40l-7-11M58 40l-9-3"/></g><path d="M15 45c0-5 3-8 7-8 5 0 7 4 7 7 0 5-4 7-7 7-4 0-7-2-7-6z" fill="var(--sun)"/><path d="M51 45c0-5 3-8 7-8 5 0 7 4 7 7 0 5-4 7-7 7-4 0-7-2-7-6z" fill="var(--sun)"/>'
 };
 const DOWN={".a-l":"rotate(-120deg)",".a-r":"rotate(120deg)"},UP={".a-l":"none",".a-r":"none"};
@@ -111,7 +122,12 @@ twist:{s:[{".m-twist":"none"},{".m-twist":"rotate(22deg) scaleX(.6)"},{".m-twist
 shake:{s:["loop","loop","loop",{}]},
 box:{s:[{},{},{},{}]},
 fold:{init:{".m-fold":"rotate(-55deg)"},s:[{".m-fold":"none"},{".m-fold":"none"},{".m-fold":"rotate(-55deg)"}]},
-hands:{s:["loop",{".m-hands,.m-hands2":"scale(1.15)"},{".m-hands,.m-hands2":"scale(.45)"}]}
+hands:{s:["loop",{".m-hands,.m-hands2":"scale(1.15)"},{".m-hands,.m-hands2":"scale(.45)"}]},
+catcow:{s:[{".m-spine":"rotate(-8deg)"},{".m-spine":"rotate(14deg)"}]},
+tree:{init:{".m-tree":"scaleY(.45)"},s:[{".m-tree":"scaleY(.45)"},{".m-tree":"none"},{".m-tree":"none"},{".m-tree":"scaleY(.45)"}]},
+warrior:{init:{".m-war":"scaleX(.35)"},s:[{".m-war":"scaleX(.35)"},{".m-war":"none"},{".m-war":"none"},{".m-war":"scaleX(.35)"}]},
+child:{init:{".m-child":"rotate(28deg)"},s:[{".m-child":"rotate(28deg)"},{".m-child":"none"},{".m-child":"none"},{".m-child":"rotate(28deg)"}]},
+wallpush:{init:{".m-push":"rotate(-10deg)"},s:[{".m-push":"rotate(-24deg)"},{".m-push":"rotate(-10deg)"}]}
 };
 function bigFig(){
   const g=$("bigfig");if(!g)return;
@@ -127,10 +143,11 @@ function setPose(p,dur){
   const bx=g.querySelector(".m-box");if(bx)bx.style.strokeDashoffset=String(-idx);
 }
 const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
-if($("filters"))$("filters").innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`).join("");
-function match(x){if(filter==="all")return true;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
-function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
-if($("filters"))$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;[...$("filters").children].forEach(c=>c.setAttribute("aria-pressed",c===b));cards()};
+const chipB=([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`;
+if($("filters"))$("filters").innerHTML=`<div class="frow"><span class="flabel">How are you feeling?</span>${MOODF.map(chipB).join("")}</div><div class="frow"><span class="flabel">Or browse by</span>${FILTERS.map(chipB).join("")}</div>`;
+function match(x){if(filter==="all")return true;if(filter.startsWith("m:"))return (x.mood||[]).includes(filter.slice(2));if(filter==="yoga")return !!x.yoga;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
+function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.yoga?"<span>Yoga</span>":""}${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
+if($("filters"))$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;$("filters").querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));cards()};
 if($("grid"))$("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;location.href="move.html?ex="+encodeURIComponent(b.dataset.x)};
 
 // ---------- moments store: account (db) or this device (localStorage) ----------
