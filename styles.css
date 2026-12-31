@@ -342,4 +342,9 @@ footer .copy{margin-top:14px;font-size:14px;color:var(--soft)}
 .ex:hover .m-war,.ex:focus-within .m-war{animation:m-war 3s ease-in-out infinite}
 .ex:hover .m-child,.ex:focus-within .m-child{animation:m-child 4s ease-in-out infinite}
 .ex:hover .m-push,.ex:focus-within .m-push{animation:m-push 1.6s ease-in-out infinite}
+.feelf input{font:inherit;font-size:17px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;min-width:min(320px,100%);background:var(--bg);color:var(--ink)}
+.feelf input:focus{outline:2px solid var(--sun);border-color:var(--ink)}
+.feelnote{margin:0;color:var(--soft);font-style:italic;min-height:1.2em}
+.feelnote:empty{display:none}
+.feelnote.care{font-style:normal;color:var(--ink);border-left:3px solid var(--sun);padding:6px 0 6px 14px;max-width:640px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

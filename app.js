@@ -15,7 +15,19 @@ const EX=[
 {id:"child",yoga:1,mood:["tense","restless"],n:"Child's pose rest",m:3,where:["floor"],d:"Kneel and fold forward to rest. Lets your whole back and mind soften.",r:4,s:[["in",5,"Kneel and sit back on your heels"],["out",8,"Breathe out, fold forward, arms ahead"],["hold",20,"Rest your forehead. Breathe into your back"],["in",6,"Breathe in, sit up slowly"]]},
 {id:"wallpush",mood:["low","restless"],n:"Wall push-ups",m:1,where:["standing"],d:"A gentle strength boost against any wall. Wakes you up without breaking a sweat.",r:8,s:[["out",3,"Breathe out and lean into the wall"],["in",3,"Breathe in and push back to standing"]]}
 ];
-const MOODF=[["m:tense","Tense"],["m:restless","Restless"],["m:low","Low on energy"],["m:scattered","Scattered"]];
+const FEEL=[
+["stressed","Stressed",["tense","scattered"],"stress pressure busy deadline exam exams work school"],
+["anxious","Anxious",["restless","tense"],"anxious anxiety worried worry nervous panic panicky scared afraid uneasy on edge"],
+["tense","Tense",["tense"],"tense tight stiff sore achy clenched"],
+["overwhelmed","Overwhelmed",["tense","scattered"],"overwhelmed too much drowning swamped"],
+["restless","Restless",["restless"],"restless fidgety antsy jittery wired hyper buzzing"],
+["frustrated","Frustrated",["restless","tense"],"frustrated angry mad annoyed irritated upset"],
+["tired","Tired",["low"],"tired sleepy exhausted drained burnt out burned out fatigued"],
+["sad","Sad or low",["low","tense"],"sad low down blue unhappy lonely empty hopeless"],
+["unmotivated","Unmotivated",["low"],"unmotivated stuck lazy bored meh blah"],
+["scattered","Scattered",["scattered"],"scattered distracted unfocused foggy all over the place cant focus can't focus"],
+["okay","Okay, just need a break",null,"okay ok fine good alright happy calm great"]];
+const MOODF=FEEL.map(f=>["m:"+f[0],f[1]]);
 const FILTERS=[["all","All"],["yoga","Yoga"],["desk","At my desk"],["standing","Standing"],["floor","On the floor"],["outside","Outside"],["1","1 min"],["2","2–3 min"],["5","5 min"]];
 const MOODS=["Tense","Restless","Okay","Calm","Light"];
 const RATE=["Not really","A little","Somewhat","Quite a bit","A lot"];
@@ -144,10 +156,17 @@ function setPose(p,dur){
 }
 const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
 const chipB=([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`;
-if($("filters"))$("filters").innerHTML=`<div class="frow"><span class="flabel">How are you feeling?</span>${MOODF.map(chipB).join("")}</div><div class="frow"><span class="flabel">Or browse by</span>${FILTERS.map(chipB).join("")}</div>`;
-function match(x){if(filter==="all")return true;if(filter.startsWith("m:"))return (x.mood||[]).includes(filter.slice(2));if(filter==="yoga")return !!x.yoga;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
+if($("filters"))$("filters").innerHTML=`<div class="frow"><span class="flabel">How are you feeling?</span>${MOODF.map(chipB).join("")}</div><form class="frow feelf" id="feelf"><label class="flabel" for="feel">Or in your own words</label><input id="feel" type="text" maxlength="60" placeholder="e.g. homesick, nervous about tomorrow" autocomplete="off"><button class="chip" type="submit">Find something</button></form><p class="feelnote" id="feelnote" aria-live="polite"></p><div class="frow"><span class="flabel">Or browse by</span>${FILTERS.map(chipB).join("")}</div>`;
+function match(x){if(filter==="all")return true;if(filter.startsWith("m:")){const f=FEEL.find(f=>f[0]===filter.slice(2));if(!f||!f[2])return true;return (x.mood||[]).some(m=>f[2].includes(m))}if(filter==="yoga")return !!x.yoga;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
 function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.yoga?"<span>Yoga</span>":""}${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
-if($("filters"))$("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;$("filters").querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));cards()};
+function setFilter(f,note){filter=f;$("filters").querySelectorAll("button[data-f]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));$("feelnote").textContent=note||"";cards()}
+if($("filters"))$("filters").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;$("feel").value="";setFilter(b.dataset.f,b.dataset.f.startsWith("m:")?FEEL.find(f=>"m:"+f[0]===b.dataset.f)[0]==="okay"?"Any of these will do. Pick whichever sounds nice.":"Here are a few that tend to help. Go with whatever feels right.":"")};
+if($("filters"))$("filters").onsubmit=e=>{e.preventDefault();const t=$("feel").value.toLowerCase().replace(/[^a-z' ]/g," ").trim();if(!t)return;
+  if(/suicid|kill myself|end my life|end it all|want to die|wanna die|self harm|self-harm|hurt myself|cutting|hopeless|no reason to live/.test(t)){setFilter("all","");$("feelnote").innerHTML="It sounds like things are really heavy right now, and we're glad you said it. You don't have to carry this alone: in Canada you can call or text <b>9-8-8</b> any time, day or night. If you're in danger right now, call <b>911</b>.";$("feelnote").classList.add("care");return}
+  $("feelnote").classList.remove("care");
+  const hit=FEEL.find(f=>f[3].split(" ").some(w=>w.length>2&&new RegExp("\\b"+w+"\\b").test(t))||t.includes(f[1].toLowerCase()));
+  if(hit)setFilter("m:"+hit[0],"Thanks for sharing that. Here are a few that might help with feeling "+hit[1].toLowerCase().replace("okay, just need a break","okay")+".");
+  else setFilter("all","Thanks for sharing that. Every exercise here is gentle, so pick whichever sounds good. Moving a little often helps, whatever you're feeling.")};
 if($("grid"))$("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;location.href="move.html?ex="+encodeURIComponent(b.dataset.x)};
 
 // ---------- moments store: account (db) or this device (localStorage) ----------
