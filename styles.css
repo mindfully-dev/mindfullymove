@@ -373,4 +373,22 @@ footer .copy{margin-top:14px;font-size:14px;color:var(--soft)}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .front .notes{scroll-margin-top:40px}
 @media(max-width:760px){.front .hero2{min-height:calc(100svh - 190px)}}
+/* how it works on home */
+.how{margin:72px 0 40px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.howh{font-size:clamp(30px,4vw,42px);margin:0 0 6px}
+.howlead{color:var(--soft);margin:0 0 30px}
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.steps3 svg{width:100%;max-width:200px;height:auto;display:block;margin-bottom:10px}
+.steps3 h3{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.steps3 h3 span{display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;font-size:15px;font-weight:600;background:var(--sunpale);transform:translateY(-2px)}
+.steps3 p{margin:0;color:var(--soft);font-size:17px;line-height:1.55}
+.why{display:flex;align-items:center;gap:22px;margin:48px 0 28px;max-width:680px}
+.why svg{width:130px;flex:none;height:auto}
+.why p{margin:0}
+.faq{max-width:680px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{margin:8px 0 0;color:var(--soft)}
+.howcta{margin:30px 0 0}
+@media(max-width:760px){.steps3{grid-template-columns:1fr;gap:28px}.steps3 svg{max-width:170px}.why{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
