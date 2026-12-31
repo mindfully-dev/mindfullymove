@@ -326,4 +326,5 @@ nav .wrap{padding:22px 0 6px}
 .reasons a{display:inline-block;margin-top:8px;font-size:17px}
 @media(max-width:760px){.reasons{grid-template-columns:1fr}}
 .contact .hero2{min-height:0;padding:24px 0 8px}
+footer .copy{margin-top:14px;font-size:14px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

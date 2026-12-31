@@ -216,3 +216,5 @@ const sk=document.getElementById("streak");
 if(sk&&!calm){const n=+sk.textContent||0;if(n>0){let i=0;sk.textContent="0";const t=setInterval(()=>{i++;sk.textContent=i;if(i>=n)clearInterval(t)},Math.max(40,600/n))}}
 document.querySelectorAll(".cal .d").forEach((d,i)=>d.style.setProperty("--i",i));
 }
+
+{const y=new Date().getFullYear(),e=document.getElementById("yr");if(e&&y>2026)e.textContent="2026\u2013"+y;}
