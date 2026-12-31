@@ -156,17 +156,30 @@ function setPose(p,dur){
 }
 const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
 const chipB=([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`;
-if($("filters"))$("filters").innerHTML=`<div class="frow"><span class="flabel">How are you feeling?</span>${MOODF.map(chipB).join("")}</div><form class="frow feelf" id="feelf"><label class="flabel" for="feel">Or in your own words</label><input id="feel" type="text" maxlength="60" placeholder="e.g. homesick, nervous about tomorrow" autocomplete="off"><button class="chip" type="submit">Find something</button></form><p class="feelnote" id="feelnote" aria-live="polite"></p><div class="frow"><span class="flabel">Or browse by</span>${FILTERS.map(chipB).join("")}</div>`;
 function match(x){if(filter==="all")return true;if(filter.startsWith("m:")){const f=FEEL.find(f=>f[0]===filter.slice(2));if(!f||!f[2])return true;return (x.mood||[]).some(m=>f[2].includes(m))}if(filter==="yoga")return !!x.yoga;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
 function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.yoga?"<span>Yoga</span>":""}${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
-function setFilter(f,note){filter=f;$("filters").querySelectorAll("button[data-f]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));$("feelnote").textContent=note||"";cards()}
-if($("filters"))$("filters").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;$("feel").value="";setFilter(b.dataset.f,b.dataset.f.startsWith("m:")?FEEL.find(f=>"m:"+f[0]===b.dataset.f)[0]==="okay"?"Any of these will do. Pick whichever sounds nice.":"Here are a few that tend to help. Go with whatever feels right.":"")};
-if($("filters"))$("filters").onsubmit=e=>{e.preventDefault();const t=$("feel").value.toLowerCase().replace(/[^a-z' ]/g," ").trim();if(!t)return;
-  if(/suicid|kill myself|end my life|end it all|want to die|wanna die|self harm|self-harm|hurt myself|cutting|hopeless|no reason to live/.test(t)){setFilter("all","");$("feelnote").innerHTML="It sounds like things are really heavy right now, and we're glad you said it. You don't have to carry this alone: in Canada you can call or text <b>9-8-8</b> any time, day or night. If you're in danger right now, call <b>911</b>.";$("feelnote").classList.add("care");return}
-  $("feelnote").classList.remove("care");
-  const hit=FEEL.find(f=>f[3].split(" ").some(w=>w.length>2&&new RegExp("\\b"+w+"\\b").test(t))||t.includes(f[1].toLowerCase()));
-  if(hit)setFilter("m:"+hit[0],"Thanks for sharing that. Here are a few that might help with feeling "+hit[1].toLowerCase().replace("okay, just need a break","okay")+".");
-  else setFilter("all","Thanks for sharing that. Every exercise here is gentle, so pick whichever sounds good. Moving a little often helps, whatever you're feeling.")};
+const ALL_LEAD="Fourteen small ones so far, including a few gentle yoga poses.";
+function showResults(f,title,lead){filter=f;$("rtitle").textContent=title;$("rlead").textContent=lead;
+  $("filters").querySelectorAll("button[data-f]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));cards();
+  $("ask").hidden=true;const r=$("results");r.hidden=false;r.classList.remove("fadein");void r.offsetWidth;r.classList.add("fadein");scrollTo({top:0})}
+function showAsk(){$("results").hidden=true;const k=$("ask");k.hidden=false;k.classList.remove("fadein");void k.offsetWidth;k.classList.add("fadein");$("feelnote").textContent="";$("feelnote").classList.remove("care");scrollTo({top:0})}
+const feelTitle=f=>f[0]==="okay"?"Just need a break":"Feeling "+f[1].toLowerCase();
+if($("feelchips")){
+  $("feelchips").innerHTML=FEEL.map(f=>`<button class="chip big" data-k="${f[0]}">${f[1]}</button>`).join("");
+  $("filters").innerHTML=`<span class="flabel">Browse by</span>`+FILTERS.map(chipB).join("");
+  cards();
+  $("feelchips").onclick=e=>{const b=e.target.closest("button[data-k]");if(!b)return;const f=FEEL.find(x=>x[0]===b.dataset.k);
+    showResults("m:"+f[0],feelTitle(f),f[0]==="okay"?"Any of these will do. Pick whichever sounds nice.":"Here are a few that tend to help. Go with whatever feels right.")};
+  $("browseall").onclick=()=>showResults("all","All exercises",ALL_LEAD);
+  $("back").onclick=showAsk;
+  $("filters").onclick=e=>{const b=e.target.closest("button[data-f]");if(!b)return;showResults(b.dataset.f,b.dataset.f==="all"?"All exercises":b.textContent,b.dataset.f==="all"?ALL_LEAD:"")};
+  $("feelf").onsubmit=e=>{e.preventDefault();const t=$("feel").value.toLowerCase().replace(/[^a-z' ]/g," ").trim();if(!t)return;const n=$("feelnote");
+    if(/suicid|kill myself|end my life|end it all|want to die|wanna die|self harm|self-harm|hurt myself|cutting|hopeless|no reason to live/.test(t)){n.innerHTML="It sounds like things are really heavy right now, and we're glad you said it. You don't have to carry this alone: in Canada you can call or text <b>9-8-8</b> any time, day or night. If you're in danger right now, call <b>911</b>.";n.classList.add("care");return}
+    const hit=FEEL.find(f=>f[3].split(" ").some(w=>w.length>2&&new RegExp("\\b"+w+"\\b").test(t))||t.includes(f[1].toLowerCase()));
+    $("feel").value="";
+    if(hit)showResults("m:"+hit[0],"Thanks for sharing","Here are a few that might help with feeling "+(hit[0]==="okay"?"okay":hit[1].toLowerCase())+".");
+    else showResults("all","Thanks for sharing","Every exercise here is gentle, so pick whichever sounds good. Moving a little often helps, whatever you're feeling.")};
+}
 if($("grid"))$("grid").onclick=e=>{const b=e.target.closest("button");if(!b)return;location.href="move.html?ex="+encodeURIComponent(b.dataset.x)};
 
 // ---------- moments store: account (db) or this device (localStorage) ----------

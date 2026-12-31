@@ -347,4 +347,21 @@ footer .copy{margin-top:14px;font-size:14px;color:var(--soft)}
 .feelnote{margin:0;color:var(--soft);font-style:italic;min-height:1.2em}
 .feelnote:empty{display:none}
 .feelnote.care{font-style:normal;color:var(--ink);border-left:3px solid var(--sun);padding:6px 0 6px 14px;max-width:640px}
+/* exercises: ask first */
+.ask{min-height:calc(100svh - 230px);display:flex;flex-direction:column;justify-content:center;max-width:760px}
+.ask h1{font-size:clamp(40px,6vw,64px);margin:6px 0 12px}
+.asksketch{width:180px;height:auto;margin-left:-8px}
+.feelchips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 18px}
+.chip.big{font-size:18px;padding:10px 16px;min-height:46px}
+.ask .feelf{display:flex;flex-wrap:wrap;gap:8px}
+.ask .feelf input{flex:1 1 280px}
+.ask .feelnote{margin-top:14px}
+.browseall{margin:26px 0 0}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.back{margin:0 0 18px;font-size:17px}
+.results .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fadein{animation:fadein .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

@@ -21,9 +21,21 @@
 </div></nav>
 
 <main class="band page" id="exercises"><div class="wrap">
-  <h1>Exercises</h1><p class="lead" style="margin-top:8px">Fourteen small ones so far, including a few gentle yoga poses. Start with how you're feeling, or pick by place and time.</p>
-  <div class="filters" id="filters" role="group" aria-label="Filter exercises"></div>
-  <ul class="grid" id="grid"></ul>
+  <section class="ask fadein" id="ask" aria-labelledby="askh">
+    <svg class="asksketch" viewBox="0 0 160 90" aria-hidden="true"><g filter="url(#pencil)" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 82c40-2 90 2 140-1"/><path d="M58 22c-7 1-11 7-9 13 2 6 8 9 14 7 6-2 8-9 6-14-2-4-6-6-11-6"/><path d="M60 44c1 9 0 17 1 24M61 68l-7 14M61 68l7 14M60 52l-9 8M60 52l10 6"/><path d="M84 30c-1-9 7-15 16-14 6-6 18-5 22 2 9 0 14 8 11 15 4 7-2 15-10 14-4 6-15 7-20 1-9 2-17-5-15-12-5-1-6-5-4-6z"/><path d="M76 40a2 2 0 1 0 .1 0M70 46a1.5 1.5 0 1 0 .1 0"/><path d="M104 34c-2-4 2-7 5-4 3-3 7 0 5 4-2 3-5 5-5 5s-3-2-5-5z" fill="var(--sun)" stroke-width="1.6"/></g></svg>
+    <h1 id="askh">How are you feeling?</h1>
+    <p class="lead">Pick whatever's closest, or tell us in your own words. We'll find a few small movements that might help.</p>
+    <div class="feelchips" id="feelchips" role="group" aria-label="Feelings"></div>
+    <form class="feelf" id="feelf"><label class="sr" for="feel">How you're feeling, in your own words</label><input id="feel" type="text" maxlength="60" placeholder="Or type it, e.g. homesick, nervous about tomorrow" autocomplete="off"><button class="chip" type="submit">Find something</button></form>
+    <p class="feelnote" id="feelnote" aria-live="polite"></p>
+    <p class="browseall"><button type="button" class="linkish" id="browseall">Just browsing? See all the exercises &rarr;</button></p>
+  </section>
+  <section class="results" id="results" hidden>
+    <p class="back"><button type="button" class="linkish" id="back">&larr; Change how I'm feeling</button></p>
+    <h1 id="rtitle">All exercises</h1><p class="lead" id="rlead" style="margin-top:8px"></p>
+    <div class="filters" id="filters" role="group" aria-label="Browse exercises"></div>
+    <ul class="grid" id="grid"></ul>
+  </section>
 </div></main>
 
 <footer><div class="wrap"><p>Mindfully Move is not medical care. If you're having a really hard time, please talk to someone: in Canada you can call or text <b>9-8-8</b>, any hour.</p><p class="copy">&copy; <span id="yr">2026</span> Mindfully Move. All rights reserved.</p></div></footer>
