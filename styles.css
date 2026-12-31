@@ -364,4 +364,6 @@ footer .copy{margin-top:14px;font-size:14px;color:var(--soft)}
 .fadein{animation:fadein .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 [hidden]{display:none!important}
+.chip:hover,.chip:focus-visible{background:var(--sunpale);border-color:var(--ink)}
+.chip[aria-pressed=true]:hover{background:var(--sun)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
