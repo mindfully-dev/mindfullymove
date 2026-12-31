@@ -366,4 +366,11 @@ footer .copy{margin-top:14px;font-size:14px;color:var(--soft)}
 [hidden]{display:none!important}
 .chip:hover,.chip:focus-visible{background:var(--sunpale);border-color:var(--ink)}
 .chip[aria-pressed=true]:hover{background:var(--sun)}
+/* home: hero fills the first screen */
+.front .hero2{min-height:calc(100svh - 170px);position:relative;padding-bottom:60px}
+.scrollhint{position:absolute;left:50%;bottom:0;width:40px;height:40px;margin-left:-20px;animation:nudge 2.4s ease-in-out infinite}
+.scrollhint svg{width:40px;height:40px}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.front .notes{scroll-margin-top:40px}
+@media(max-width:760px){.front .hero2{min-height:calc(100svh - 190px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
