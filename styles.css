@@ -309,4 +309,21 @@ nav .wrap{padding:22px 0 6px}
 .hello h1 i{white-space:nowrap;font-size:.86em;line-height:1.1;display:inline-block;position:relative;margin-left:.08em;padding-bottom:.1em;z-index:0}
 .hello h1 i:after{content:"";position:absolute;left:2%;right:4%;bottom:.02em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M4 12c40-6 90-8 150-6s100 3 142-2M30 16c50-4 120-5 200-3' fill='none' stroke='%23f2c544' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;z-index:-1}
 .logo i{font-size:21px;line-height:1;transform:translateY(2px)}
+.inbox{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:22px}
+.inbox li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.inbox svg{width:44px;height:44px}
+.inbox h3{font-size:19px;margin:2px 0 4px}
+.inbox p{margin:0;color:var(--soft);font-size:17px;line-height:1.55}
+/* contact */
+.addr{font-size:clamp(20px,2.4vw,26px);margin:4px 0 8px!important}
+.addr a{font-family:"Gloria Hallelujah",cursive;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px}
+.quiet-note{color:var(--soft);font-style:italic}
+.contact-sketch .wave{transform-box:view-box;transform-origin:90px 92px;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.reasons{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.reasons li{grid-template-columns:64px 1fr}
+.reasons svg{width:64px;height:64px}
+.reasons a{display:inline-block;margin-top:8px;font-size:17px}
+@media(max-width:760px){.reasons{grid-template-columns:1fr}}
+.contact .hero2{min-height:0;padding:24px 0 8px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
