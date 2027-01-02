@@ -157,11 +157,13 @@ function setPose(p,dur){
 const fig=id=>`<svg class="fig" viewBox="0 0 80 80" aria-hidden="true"><g filter="url(#pencil-sm)" fill="none" stroke="var(--ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${FIG[id]||""}</g></svg>`;
 const chipB=([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${l}</button>`;
 function match(x){if(filter==="all")return true;if(filter.startsWith("m:")){const f=FEEL.find(f=>f[0]===filter.slice(2));if(!f||!f[2])return true;return (x.mood||[]).some(m=>f[2].includes(m))}if(filter==="yoga")return !!x.yoga;if(filter==="1")return x.m===1;if(filter==="2")return x.m>=2&&x.m<=3;if(filter==="5")return x.m>=5;return x.where.includes(filter)}
-function cards(){$("grid").innerHTML=EX.filter(match).map(x=>`<li class="ex">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.yoga?"<span>Yoga</span>":""}${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("")}
+function cards(){$("grid").innerHTML=EX.filter(match).map((x,i)=>`<li class="ex drift" style="--i:${i}">${fig(x.id)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="tags"><span>${x.m} min</span>${x.yoga?"<span>Yoga</span>":""}${x.where.map(w=>`<span>${where[w]}</span>`).join("")}</div><button class="ghost" data-x="${x.id}">Start</button></li>`).join("");exIn()}
+addEventListener("scroll",()=>{document.querySelectorAll(".ex.later:not(.in)").forEach(li=>{if(li.getBoundingClientRect().top<innerHeight*.92)li.classList.add("in")})},{passive:true});
+let exIO=null;function exIn(){if(!("IntersectionObserver" in window))return;exIO=exIO||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");exIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});let k=0;$("grid").querySelectorAll(".ex").forEach(li=>{if(li.getBoundingClientRect().top>innerHeight-40){li.classList.remove("drift");li.classList.add("later");exIO.observe(li)}})}
 const ALL_LEAD="Fourteen small ones so far, including a few gentle yoga poses.";
 function showResults(f,title,lead){filter=f;$("rtitle").textContent=title;$("rlead").textContent=lead;
-  $("filters").querySelectorAll("button[data-f]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));cards();
-  $("ask").hidden=true;const r=$("results");r.hidden=false;r.classList.remove("fadein");void r.offsetWidth;r.classList.add("fadein");scrollTo({top:0})}
+  $("filters").querySelectorAll("button[data-f]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));
+  $("ask").hidden=true;const r=$("results");r.hidden=false;cards();r.classList.remove("fadein");void r.offsetWidth;r.classList.add("fadein");scrollTo({top:0})}
 function showAsk(){$("results").hidden=true;const k=$("ask");k.hidden=false;k.classList.remove("fadein");void k.offsetWidth;k.classList.add("fadein");$("feelnote").textContent="";$("feelnote").classList.remove("care");scrollTo({top:0})}
 const feelTitle=f=>f[0]==="okay"?"Just need a break":"Feeling "+f[1].toLowerCase();
 if($("feelchips")){
@@ -259,7 +261,7 @@ for(const a of document.querySelectorAll("nav ul a"))if(a.getAttribute("href")==
 const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!calm&&"IntersectionObserver" in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
-  document.querySelectorAll(".sub,.ex,.entries li,.notes>div,.front>.ps,.steps3>li,.why,.faq,.howh").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("reveal");io.observe(el)}});
+  document.querySelectorAll(".sub,.entries li,.notes>div,.front>.ps,.steps3>li,.why,.faq,.howh").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("reveal");io.observe(el)}});
 }
 const sk=document.getElementById("streak");
 if(sk&&!calm){const n=+sk.textContent||0;if(n>0){let i=0;sk.textContent="0";const t=setInterval(()=>{i++;sk.textContent=i;if(i>=n)clearInterval(t)},Math.max(40,600/n))}}
