@@ -242,8 +242,12 @@ if($("joinf"))$("joinf").onsubmit=async e=>{
   if(!$("jok").checked){$("jmsg").textContent="Please tick the box so we know you'd like our emails.";return}
   $("jbtn").disabled=true;$("jmsg").textContent="Signing you up…";
   try{
-    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData($("joinf"))).toString()});
-    if(!r.ok)throw new Error(r.status);
+    // Sign-ups are collected by Netlify Forms. If this copy isn't hosted on Netlify (e.g. Cloudflare Pages),
+    // posting to "/" fails, so send it to the old netlify.app address instead.
+    const body=new URLSearchParams(new FormData($("joinf"))).toString(),h={"Content-Type":"application/x-www-form-urlencoded"};
+    let r=await fetch("/",{method:"POST",headers:h,body}).catch(()=>null);
+    if(!r||!r.ok)r=await fetch("https://mindfullymove.netlify.app/",{method:"POST",mode:"no-cors",headers:h,body});
+    if(r.type!=="opaque"&&!r.ok)throw new Error(r.status);
     $("jmsg").textContent="You're on the list. Welcome!";$("joinf").reset();
   }catch(err){$("jmsg").textContent="That didn't go through. Please try again in a moment."}
   $("jbtn").disabled=false;
