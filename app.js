@@ -256,7 +256,7 @@ if($("joinf"))$("joinf").onsubmit=async e=>{
 if($("grid"))cards();
 renderLog();
 if($("play")){const q=new URLSearchParams(location.search).get("ex");cur=EX.find(x=>x.id===q)||cur;build();}
-for(const a of document.querySelectorAll("nav ul a"))if(a.getAttribute("href")===(location.pathname.split("/").pop()||"index.html"))a.setAttribute("aria-current","page");
+for(const a of document.querySelectorAll("nav ul a"))if(a.getAttribute("href").replace(/\.html$/,"")===((location.pathname.split("/").pop()||"index").replace(/\.html$/,"")))a.setAttribute("aria-current","page");
 
 
 }
